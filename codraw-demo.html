@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!--
+Codraw - Advanced Drawing & Code Generation Library
+Version: 1.0.0
+Author: En-Hussain (hsn.nati3@gmail.com)
+GitHub: https://github.com/En-Hussain/codraw
+
+MIT License
+
+Copyright (c) 2025 En-Hussain
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codraw v1.0.0 - Advanced Drawing & Code Generation Library</title>
+    <link rel="stylesheet" href="codraw.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .version-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .canvas-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .demo-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+        }
+        
+        .demo-section h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .code-preview {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        
+        .footer a {
+            color: #FFD700;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎨 Codraw</h1>
+        <div class="version-badge">Version 1.0.0</div>
+        <p>Advanced Drawing & Code Generation Library</p>
+        <p>Draw shapes, symbols, and generate code in multiple programming languages</p>
+    </div>
+
+    <div class="main-container">
+        <div class="canvas-container">
+            <canvas id="codrawCanvas" width="800" height="600"></canvas>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Advanced Drawing</h3>
+                <p>Draw shapes, symbols, and freehand sketches with precision and style</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Code Generation</h3>
+                <p>Generate code in 10+ programming languages including JavaScript, Python, Java, C++, and more</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-time Preview</h3>
+                <p>See your drawings come to life with instant visual feedback and animations</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Customizable</h3>
+                <p>Full control over colors, stroke width, opacity, and drawing modes</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Responsive</h3>
+                <p>Works perfectly on desktop, tablet, and mobile devices</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Easy Integration</h3>
+                <p>Simple API for easy integration into your projects</p>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🚀 Quick Start</h2>
+            <p>Get started with Codraw in just a few lines of code:</p>
+            
+            <div class="code-preview">
+// Initialize Codraw
+const codraw = new Codraw('codrawCanvas', {
+    defaultColor: '#667eea',
+    strokeWidth: 3,
+    enableAnimations: true
+});
+
+// Generate code
+codraw.generateCode();
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🌟 Features</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li>✅ <strong>Multiple Drawing Modes:</strong> Shapes, Symbols, Freehand</li>
+                <li>✅ <strong>10+ Programming Languages:</strong> JavaScript, Python, Java, C++, C#, PHP, Go, Rust, HTML, CSS</li>
+                <li>✅ <strong>Advanced Shapes:</strong> Triangle, Square, Circle, Line, Polygon</li>
+                <li>✅ <strong>Rich Symbols:</strong> Stars, Emojis, Custom Characters</li>
+                <li>✅ <strong>Real-time Controls:</strong> Color picker, stroke width, opacity</li>
+                <li>✅ <strong>History Management:</strong> Undo/Redo functionality</li>
+                <li>✅ <strong>Export Options:</strong> Image export, code generation</li>
+                <li>✅ <strong>Touch Support:</strong> Mobile and tablet friendly</li>
+                <li>✅ <strong>Keyboard Shortcuts:</strong> Ctrl+Z (undo), Ctrl+Y (redo), Ctrl+S (export)</li>
+                <li>✅ <strong>Responsive Design:</strong> Works on all screen sizes</li>
+            </ul>
+        </div>
+
+        <div class="demo-section">
+            <h2>📚 API Reference</h2>
+            <div class="code-preview">
+// Constructor
+new Codraw(canvasId, options)
+
+// Methods
+codraw.clearCanvas()           // Clear the canvas
+codraw.undo()                  // Undo last action
+codraw.redo()                  // Redo last action
+codraw.exportAsImage()         // Export as PNG
+codraw.generateCode()          // Generate code
+codraw.addShape(shape)         // Add shape programmatically
+codraw.addSymbol(symbol)       // Add symbol programmatically
+codraw.redrawAll()             // Redraw all elements
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Made with ❤️ by En-Hussain | <a href="https://github.com/En-Hussain" target="_blank">GitHub</a></p>
+        <p>© 2025 Codraw. All rights reserved.</p>
+    </div>
+
+    <script src="codraw.js"></script>
+    <script>
+        // Initialize Codraw
+        const codraw = new Codraw('codrawCanvas', {
+            defaultColor: '#667eea',
+            strokeWidth: 3,
+            enableAnimations: true,
+            enableSnapToGrid: false
+        });
+
+        // Add some demo content
+        setTimeout(() => {
+            codraw.addSymbol({
+                text: '🌟',
+                x: 100,
+                y: 100,
+                color: '#FFD700',
+                size: 32
+            });
+            
+            codraw.addSymbol({
+                text: '✨',
+                x: 200,
+                y: 150,
+                color: '#FFD700',
+                size: 24
+            });
+            
+            codraw.addSymbol({
+                text: '⭐',
+                x: 300,
+                y: 200,
+                color: '#FFD700',
+                size: 28
+            });
+            
+            codraw.redrawAll();
+        }, 1000);
+    </script>
+</body>
+</html>

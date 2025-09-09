@@ -1,0 +1,66 @@
+{
+  "name": "codraw",
+  "version": "1.0.0",
+  "description": "Advanced Drawing & Code Generation Library - Draw shapes, symbols, and generate code in multiple programming languages",
+  "main": "codraw.js",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o codraw-demo.html",
+    "build": "echo 'Codraw library is ready to use'",
+    "test": "echo 'No tests specified'",
+    "demo": "npx http-server . -p 3000 -o codraw-demo.html",
+    "dev": "npx http-server . -p 3000 -o codraw-demo.html --cors"
+  },
+  "keywords": [
+    "drawing",
+    "canvas",
+    "code-generation",
+    "shapes",
+    "symbols",
+    "javascript",
+    "python",
+    "java",
+    "cpp",
+    "csharp",
+    "php",
+    "go",
+    "rust",
+    "html",
+    "css",
+    "library",
+    "art",
+    "visualization",
+    "graphics"
+  ],
+  "author": "En-Hussain <hsn.nati3@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/En-Hussain/codraw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/En-Hussain/codraw/issues"
+  },
+  "homepage": "https://github.com/En-Hussain/codraw",
+  "files": [
+    "codraw.js",
+    "codraw.css",
+    "codraw-demo.html",
+    "example.html",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
+  ],
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
